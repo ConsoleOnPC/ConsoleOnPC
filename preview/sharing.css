@@ -1,0 +1,30 @@
+#sharing-guide {
+  width: min(40rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.25rem;
+  overflow: auto;
+  background: #1a2330;
+  color: #f2f6fb;
+  border: 1px solid #708198;
+  border-radius: .5rem;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+#sharing-guide::backdrop { background: #080c13ba; }
+#sharing-guide h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+#sharing-step-count { color: #c0cee0; margin: 0 0 .35rem; }
+#sharing-guide fieldset { margin: 0 0 .9rem; padding: .6rem .8rem; border: 1px solid #708198; }
+#sharing-guide legend { padding: 0 .25rem; font-weight: 600; }
+#sharing-guide label { display: block; min-height: 1.75rem; padding: .15rem 0; }
+#sharing-guide input { accent-color: #e8c881; }
+#sharing-guide li { margin-block: .35rem; }
+#sharing-guide p { line-height: 1.45; }
+#sharing-guide details { margin-block: .6rem; }
+#sharing-guide summary { cursor: pointer; line-height: 1.45; }
+#sharing-guide [hidden] { display: none !important; }
+#sharing-guide footer { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: end; margin-top: 1rem; }
+#sharing-guide button { min-height: 2rem; padding-inline: .75rem; }
+#sharing-next { background: #e8c881; color: #141922; }
+#sharing-guide .sharing-warning { border-inline-start: 3px solid #e8c881; padding-inline-start: .65rem; }
+#sharing-guide :focus-visible { outline: 2px solid #f3d992; outline-offset: 3px; }

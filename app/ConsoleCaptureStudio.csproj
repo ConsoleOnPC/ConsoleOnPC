@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>ConsoleCaptureStudio</AssemblyName>
+    <AssemblyTitle>ConsoleOnPC</AssemblyTitle>
+    <ApplicationIcon>Assets/ConsoleOnPC.ico</ApplicationIcon>
+    <Product>ConsoleOnPC</Product>
+    <Version>0.3.9</Version>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../shared/UpdateManifest.cs" Link="UpdateManifest.cs" />
+    <Compile Include="../shared/FreeUpdateManifest.cs" Link="FreeUpdateManifest.cs" />
+    <Compile Include="../shared/FirstPreviewNotice.cs" Link="FirstPreviewNotice.cs" />
+    <EmbeddedResource Include="Assets/ConsoleOnPC.ico" LogicalName="ConsoleOnPC.ico" />
+    <EmbeddedResource Include="$(LicenseConfig)" LogicalName="LicenseConfiguration.json" Condition="'$(LicenseConfig)' != ''" />
+    <EmbeddedResource Include="$(FreeUpdateConfig)" LogicalName="FreeUpdateConfiguration.json" Condition="'$(FreeUpdateConfig)' != ''" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <Content Include="../preview/index.html;../preview/preview.js;../preview/scaling-kernels.js;../preview/sharing.js;../preview/sharing.css;../preview/replay.js;../preview/replay-ui.js;../preview/support-report.js;../preview/creator-recording.js;../preview/creator-view.js;../preview/creator-ui.js;../preview/creator-audio-routing.js;../preview/creator-audio-ui.js;../preview/media-save.js" Link="preview/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="RemoveUnusedWebViewWpfReference" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>
